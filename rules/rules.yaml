@@ -1,0 +1,72 @@
+# Documentation standardisée des règles de corrélation
+# (format de référence humaine ; la logique exécutable est dans core/correlator.py)
+
+- name: RULE_BRUTE_FORCE_SSH_01
+  objectif: "Détecter des tentatives de connexion SSH répétées depuis une même IP source"
+  sources: [Wazuh, Firewall]
+  conditions: "Au moins 4 échecs SSH depuis la même src_ip vers le même actif"
+  fenetre_temporelle_minutes: 10
+  score_ajoute: "gravite=25, repetition=15, multi_source si firewall present"
+  incident_genere: "Suspicion d'attaque brute force SSH"
+  cas_de_test: "Scénario 1 du dataset"
+  limites: "Peut générer un faux positif si un utilisateur légitime tape mal son mot de passe plusieurs fois"
+
+- name: RULE_NETWORK_SCAN_01
+  objectif: "Détecter un scan de ports (IDS + refus firewall répétés)"
+  sources: [Snort, Firewall]
+  conditions: "Alertes IDS sur >=3 ports distincts depuis la même src_ip, avec refus firewall corrélés"
+  fenetre_temporelle_minutes: 15
+  score_ajoute: "gravite=20, exposition=15, multi_source=20"
+  incident_genere: "Scan ou reconnaissance réseau"
+  cas_de_test: "Scénario 2 du dataset"
+  limites: "Un scan de vulnérabilité autorisé (pentest interne) peut déclencher un faux positif"
+
+- name: RULE_VPN_UNSTABLE_01
+  objectif: "Détecter une instabilité VPN (tunnel down/up répété + perte de paquets)"
+  sources: [VPN-Gateway, Zabbix, Firewall]
+  conditions: "Au moins 2 alternances tunnel down/up sur le même asset VPN, ou couplé à packet loss élevé"
+  fenetre_temporelle_minutes: 20
+  score_ajoute: "actif=20, gravite=20, multi_source=15"
+  incident_genere: "Instabilité VPN / incident de liaison"
+  cas_de_test: "Scénario 3 du dataset"
+  limites: "Maintenance planifiée peut ressembler à une instabilité"
+
+- name: RULE_SITE_UNAVAILABLE_01
+  objectif: "Détecter l'indisponibilité d'un site/équipement wireless"
+  sources: [Zabbix]
+  conditions: "Au moins 2 alertes host down/latency high sur le même site dans la fenêtre"
+  fenetre_temporelle_minutes: 15
+  score_ajoute: "actif=25, gravite=20, repetition=10"
+  incident_genere: "Incident de disponibilité site"
+  cas_de_test: "Scénario 4 du dataset"
+  limites: "Coupure réseau généralisée peut masquer la cause racine réelle"
+
+- name: RULE_ADMIN_SUSPECT_ACCESS_01
+  objectif: "Détecter un accès administrateur suspect (horaire atypique / IP inhabituelle)"
+  sources: [Wazuh]
+  conditions: "Échec(s) puis succès de connexion admin depuis une IP non référencée, hors plage horaire habituelle (22h-6h)"
+  fenetre_temporelle_minutes: 30
+  score_ajoute: "gravite=25, exposition=15"
+  incident_genere: "Suspicion d'accès non autorisé"
+  cas_de_test: "Scénario 5 du dataset"
+  limites: "Astreinte légitime hors horaire peut déclencher un faux positif"
+
+- name: RULE_FIREWALL_DMZ_RISK_01
+  objectif: "Détecter une règle firewall permissive exposant la DMZ vers le LAN"
+  sources: [Firewall]
+  conditions: "Au moins 4 flux autorisés DMZ->LAN répétés sur la même règle/actif"
+  fenetre_temporelle_minutes: 30
+  score_ajoute: "exposition=15, repetition=10"
+  incident_genere: "Risque firewall / exposition DMZ"
+  cas_de_test: "Scénario 6 du dataset"
+  limites: "Flux métier légitime peut ressembler à un flux à risque sans contexte applicatif"
+
+- name: RULE_NOISE_SUPPRESSION_01
+  objectif: "Maintenir au niveau informationnel les événements isolés non répétés"
+  sources: [Tous]
+  conditions: "Un seul événement, pas de récurrence, actif non critique, pas de confirmation multi-source"
+  fenetre_temporelle_minutes: null
+  score_ajoute: "aucun bonus, reste dans la classe Informationnel"
+  incident_genere: "Aucun (reste alerte isolée)"
+  cas_de_test: "Scénario 7 du dataset"
+  limites: "Un signal faible réel mais isolé peut être manqué si aucune corrélation ultérieure n'arrive"

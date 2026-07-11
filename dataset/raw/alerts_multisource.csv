@@ -1,0 +1,34 @@
+event_id,timestamp,source_tool,site,zone,asset,asset_type,src_ip,dst_ip,category,event_type,severity_initial,message
+EVT-0001,2026-07-06 08:00:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0002,2026-07-06 08:01:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0003,2026-07-06 08:02:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0004,2026-07-06 08:03:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0005,2026-07-06 08:04:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0006,2026-07-06 08:05:00,Wazuh,Site DataCenter,LAN,Server-Linux-01,server,203.0.113.45,10.10.1.20,Authentication,SSH failed login,high,Failed password for user admin from 203.0.113.45
+EVT-0007,2026-07-06 08:06:00,Firewall,Site DataCenter,LAN,FW-01,firewall,203.0.113.45,10.10.1.20,Firewall,deny,medium,Deny SSH repeated attempts from 203.0.113.45
+EVT-0008,2026-07-06 08:20:00,Snort,Site DataCenter,DMZ,IDS-Sensor-01,ids,198.51.100.77,172.16.5.10,IDS,port scan,Medium,Possible scan detected on port 22
+EVT-0009,2026-07-06 08:20:00,Snort,Site DataCenter,DMZ,IDS-Sensor-01,ids,198.51.100.77,172.16.5.10,IDS,port scan,Medium,Possible scan detected on port 80
+EVT-0010,2026-07-06 08:20:00,Snort,Site DataCenter,DMZ,IDS-Sensor-01,ids,198.51.100.77,172.16.5.10,IDS,port scan,Medium,Possible scan detected on port 443
+EVT-0011,2026-07-06 08:20:00,Snort,Site DataCenter,DMZ,IDS-Sensor-01,ids,198.51.100.77,172.16.5.10,IDS,port scan,Medium,Possible scan detected on port 3389
+EVT-0012,2026-07-06 08:20:00,Snort,Site DataCenter,DMZ,IDS-Sensor-01,ids,198.51.100.77,172.16.5.10,IDS,port scan,Medium,Possible scan detected on port 8080
+EVT-0013,06/07/2026 08:21,Firewall,Site DataCenter,DMZ,FW-01,firewall,198.51.100.77,172.16.5.10,Firewall,deny,low,Deny connection port 22
+EVT-0014,06/07/2026 08:21,Firewall,Site DataCenter,DMZ,FW-01,firewall,198.51.100.77,172.16.5.10,Firewall,deny,low,Deny connection port 3389
+EVT-0015,2026-07-06 08:40:00,VPN-Gateway,Site Wireless B,VPN,VPN-GW-01,vpn,10.20.0.5,10.20.0.1,VPN,tunnel down,Critical,IPsec phase2 negotiation failed
+EVT-0016,2026-07-06 08:42:00,VPN-Gateway,Site Wireless B,VPN,VPN-GW-01,vpn,10.20.0.5,10.20.0.1,VPN,tunnel up,Info,IPsec phase2 negotiation failed
+EVT-0017,2026-07-06 08:44:00,VPN-Gateway,Site Wireless B,VPN,VPN-GW-01,vpn,10.20.0.5,10.20.0.1,VPN,tunnel down,Critical,IPsec phase2 negotiation failed
+EVT-0018,2026-07-06 08:46:00,VPN-Gateway,Site Wireless B,VPN,VPN-GW-01,vpn,10.20.0.5,10.20.0.1,VPN,tunnel up,Info,IPsec phase2 negotiation failed
+EVT-0019,2026-07-06 08:48:00,Zabbix,Site Wireless B,WAN,Router-B,router,,,Availability,packet loss high,high,Packet loss 18% detected on WAN link
+EVT-0020,2026-07-06 09:00:00,Zabbix,Site Wireless A,WAN,Antenna-A1,network_equipment,,,Availability,host down,Critical,Equipment unreachable - ping timeout
+EVT-0021,2026-07-06 09:01:00,Zabbix,Site Wireless A,WAN,Antenna-A1,network_equipment,,,Availability,host down,Critical,Equipment unreachable - ping timeout
+EVT-0022,2026-07-06 09:02:00,Zabbix,Site Wireless A,WAN,Antenna-A1,network_equipment,,,Availability,host down,Critical,Equipment unreachable - ping timeout
+EVT-0023,2026-07-06 09:03:00,Zabbix,Site Wireless A,WAN,Antenna-A1,network_equipment,,,Availability,latency high,High,Latency above 400ms
+EVT-0024,2026-07-06 09:20:00,Wazuh,Site DataCenter,Admin,Server-Core-01,server,45.33.10.12,10.10.1.5,Authentication,SSH failed login,medium,Failed login attempt admin account
+EVT-0025,2026-07-06 09:21:00,Wazuh,Site DataCenter,Admin,Server-Core-01,server,45.33.10.12,10.10.1.5,Authentication,SSH successful login,high,Successful admin login outside business hours (02:14)
+EVT-0026,2026-07-06 09:40:00,Firewall,Site DataCenter,DMZ,FW-02,firewall,10.10.2.30,10.10.0.50,Firewall,allow,medium,Flux DMZ vers LAN autorisé - règle permissive détectée
+EVT-0027,2026-07-06 09:41:00,Firewall,Site DataCenter,DMZ,FW-02,firewall,10.10.2.30,10.10.0.50,Firewall,allow,medium,Flux DMZ vers LAN autorisé - règle permissive détectée
+EVT-0028,2026-07-06 09:42:00,Firewall,Site DataCenter,DMZ,FW-02,firewall,10.10.2.30,10.10.0.50,Firewall,allow,medium,Flux DMZ vers LAN autorisé - règle permissive détectée
+EVT-0029,2026-07-06 09:43:00,Firewall,Site DataCenter,DMZ,FW-02,firewall,10.10.2.30,10.10.0.50,Firewall,allow,medium,Flux DMZ vers LAN autorisé - règle permissive détectée
+EVT-0030,2026-07-06 09:44:00,Firewall,Site DataCenter,DMZ,FW-02,firewall,10.10.2.30,10.10.0.50,Firewall,allow,medium,Flux DMZ vers LAN autorisé - règle permissive détectée
+EVT-0031,2026-07-06 10:30:00,Zabbix,Site Wireless C,WAN,Switch-C1,switch,,,Availability,interface flap,Low,"Brief interface flap, auto-recovered"
+EVT-0032,2026-07-06 11:00:00,Wazuh,Site DataCenter,LAN,Server-Test-01,server,,,Authentication,SSH failed login,Info,"Single failed login, likely typo"
+EVT-0033,2026-07-06 11:30:00,Firewall,Site DataCenter,LAN,FW-01,firewall,,,Firewall,deny,Info,"Single deny, routine traffic"
